@@ -789,7 +789,7 @@ export default function StudentElectricityBillsPage() {
       setSemesterLoading(true);
       try {
         const res = await apiClient.get<ApiResponse<any[]>>(
-          "http://localhost:8080/api/student/registrations"
+          "/student/registrations"
         );
 
         if (!res.data.success) {
@@ -828,7 +828,7 @@ export default function StudentElectricityBillsPage() {
       setLoadingBills(true);
       try {
         const res = await apiClient.get<ApiResponse<ElectricityBillDto[]>>(
-          "http://localhost:8080/api/student/electricity-bills",
+          "/student/electricity-bills",
           {
             params: { semesterId, status: activeTab },
             signal: controller.signal,

@@ -29,7 +29,6 @@ type LoginData = {
 };
 
 export async function loginApi(emailOrUsername: string, password: string) {
-  // tùy backend bạn nhận username hay email; hiện FE cứ gửi "usernameOrEmail"
   const { data } = await http.post<ApiResponse<LoginData>>("/auth/login", {
     usernameOrEmail: emailOrUsername,
     password,
